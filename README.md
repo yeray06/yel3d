@@ -6,7 +6,7 @@ Proyecto de [Dominant System](https://dominant.es/). Desarrollado con IA (Claude
 
 ## Web publicada
 
-**https://yeray06.github.io/yel3d/**
+**https://yel3d.es/**
 
 ## Tecnologías
 
