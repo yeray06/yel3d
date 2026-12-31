@@ -1,26 +1,16 @@
 # YEL3D
 
-Web de **YEL3D**, una tienda de impresiones 3D personalizadas: juguetes, accesorios gaming, expositores de colección, regalos y decoración.
+Tienda de impresión 3D de Eva: https://yel3d.es. Next.js y Postgres, en Netlify.
 
-Proyecto de [Dominant System](https://dominant.es/). Desarrollado con IA (Claude Code) bajo mi dirección: defino la estructura y el diseño, reviso el código y hago las pruebas.
+- La tienda se cambia desde `/panel` (se entra por `/entrar`). No hace falta tocar código.
+- Al publicar, `scripts/preparar-bd.mjs` crea las tablas (`bd/esquema.mjs`) y, solo la primera vez, el catálogo de partida (`bd/semilla.mjs`).
+- El primer acceso se crea una sola vez con el enlace de `/instalar`.
+- Contraseña olvidada: ver `.env.example`.
 
-## Web publicada
-
-**https://yel3d.es/**
-
-## Tecnologías
-
-- HTML5 y CSS3
-- JavaScript
-- SEO on-page: metaetiquetas, Open Graph, datos estructurados (JSON-LD) y sitemap
-- GitHub Pages
-
-## Páginas
-
-- `index.html`: portada
-- `tienda.html`: catálogo de productos por categorías
-- `aviso-legal.html`, `privacidad.html`, `cookies.html`: textos legales
-
-## Autor
-
-**Yeray Sánchez Roldán**, estudiante de 2º de DAM
+```
+npm install
+DATABASE_URL=postgres://… npm run dev
+npm run tipos
+npm test                      # recorrido completo, con una base de pruebas
+node pruebas/seguridad.mjs    # ataques a la copia local
+```

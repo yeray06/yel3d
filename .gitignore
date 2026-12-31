@@ -1,7 +1,10 @@
-# Scripts de desarrollo
-*.ps1
-
-# Archivos de diseño / exportación
-.thumbnail
-screenshots/
-uploads/
+node_modules
+.next
+out
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+capturas
+demo-salida/

@@ -1,0 +1,58 @@
+.panel { width: min(100% - 32px, 820px); margin-inline: auto; padding-bottom: 110px }
+.panel > header, .panel > header > span { display: flex; align-items: center; justify-content: space-between; gap: 20px }
+.panel > header { min-height: 68px }
+.panel > header a { white-space: nowrap }
+.panel > nav { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; border-bottom: 1.5px solid var(--linea); position: sticky; top: 0; background: #fff; z-index: 2 }
+.panel > nav button { background: none; border: 0; border-bottom: 4px solid transparent; padding: 13px 0 10px; font-weight: 600; white-space: nowrap; color: var(--suave) }
+.panel > nav [aria-current] { color: var(--tinta); border-color: var(--lila) }
+.panel h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); margin: 28px 0 8px }
+.panel h2 { font-size: 1.3rem; letter-spacing: -.015em }
+.p-cabeza { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 20px; margin-bottom: 12px }
+.lista { margin-top: 18px }
+.lista li { display: flex; align-items: center; gap: 10px; border-top: 1.5px solid var(--linea) }
+.l-abrir { flex: 1; min-width: 0; display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: center; text-align: left; background: none; border: 0; padding: 12px 0 }
+.l-abrir .foto { border-radius: 12px }
+.l-abrir b, .l-abrir small { display: block; line-height: 1.35 }
+.l-abrir b { font-weight: 600 }
+.l-abrir:hover b { text-decoration: underline }
+.l-abrir small, .cat small { color: var(--suave); font-size: .9375rem }
+.marcas { display: flex !important; flex-wrap: wrap; gap: 6px; margin-top: 5px }
+.marcas i { font-style: normal; font-size: .8125rem; background: #efe9fc; color: var(--tinta); padding: 2px 8px; border-radius: 6px }
+.flechas { display: flex }
+.flechas button { width: 44px; height: 44px; border: 0; background: none; font-size: 1.2rem }
+.flechas button:disabled { opacity: .25; cursor: default }
+.editor { display: grid; gap: 8px; justify-items: start }
+.editor section { width: 100%; display: grid; gap: 18px; padding: 26px 0; border-top: 1.5px solid var(--linea); justify-items: start }
+.editor section .campo { width: 100% }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100% }
+.si { display: flex; gap: 12px; align-items: start; cursor: pointer; padding: 6px 0 }
+.si input, .e-colores input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--tinta); flex: none }
+.si small { display: block; color: var(--suave); font-size: .875rem }
+.e-fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; width: 100% }
+.e-fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: #f6f2fb }
+.e-fotos button { display: block; background: none; border: 0; padding: 7px 0; font-size: .9375rem; text-decoration: underline }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.oculto:focus-visible + label { outline: 3px solid var(--tinta); outline-offset: 3px }
+.e-colores { display: flex; flex-wrap: wrap; gap: 6px 22px }
+.e-colores legend { font-weight: 600; font-size: .9375rem; margin-bottom: 8px }
+.e-colores label { display: flex; align-items: center; gap: 9px; min-height: 44px; cursor: pointer }
+.e-colores i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #8f82a8 }
+.e-guardar { position: sticky; bottom: 0; width: 100%; background: #fff; border-top: 1.5px solid var(--linea); padding: 14px 0 10px; display: grid; gap: 12px; z-index: 1 }
+.e-guardar .boton { width: 100%; max-width: 320px }
+.e-guardar p:empty { display: none }
+.e-borrar { padding-top: 26px; display: grid; gap: 14px; justify-items: start }
+.boton.peligro { background: #a3153f; box-shadow: none }
+.cats li { align-items: end; padding: 16px 0 }
+.cat { flex: 1; display: grid; grid-template-columns: 1fr 1.6fr 130px; gap: 14px; align-items: end }
+.cat > div { min-height: 48px; display: flex; align-items: center }
+.cat .boton { min-height: 48px; padding: 8px 18px }
+.panel main > h2 { margin: 36px 0 16px }
+.e-tintas { width: 100% }
+.e-tintas li { display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: center; padding: 6px 0 }
+.e-tintas input[type=color] { width: 48px; height: 44px; padding: 3px; border: 1.5px solid #8f82a8; border-radius: 10px; background: #fff }
+.e-tintas input:not([type]) { min-height: 44px; padding: 8px 12px; border: 1.5px solid #8f82a8; border-radius: 10px; min-width: 0 }
+.estado { position: fixed; left: 50%; bottom: 96px; translate: -50% 0; z-index: 5; max-width: calc(100vw - 32px); width: max-content; border-radius: 12px; padding: 13px 20px; font-weight: 600; display: flex; gap: 16px; align-items: center }
+.estado:empty { display: none }
+.estado.bien { background: #cdf3ec }
+.estado.mal { background: #ffd3de }
+@media (max-width: 640px) { .cat { grid-template-columns: 1fr } .cats li { align-items: start } .e-guardar .boton { max-width: none } }
