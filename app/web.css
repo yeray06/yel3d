@@ -63,11 +63,12 @@ button { cursor: pointer }
 .pieza .hilo { stroke: var(--c) }
 .pieza text { font-family: Titulo, system-ui, sans-serif; font-weight: 800; letter-spacing: -.02em; fill: var(--tinta) }
 .boquilla { fill: var(--tinta); opacity: 0 }
-.imprime g { animation: capa .01s linear both }
+.imprime > g { animation: capa .01s linear both }
 .imprime text { animation: capa .3s both }
-.imprime .boquilla { animation: sube 1s linear, vaiven .19s linear infinite alternate }
+.imprime > .boquilla { animation: sube 1s linear }
+.boquilla path { animation: vaiven .19s linear infinite alternate }
 @keyframes capa { from { opacity: 0 } }
-@keyframes sube { from { opacity: 1; translate: 0 186px } to { opacity: 1; translate: 0 10px } }
+@keyframes sube { from { opacity: 1; transform: translateY(186px) } to { opacity: 1; transform: translateY(10px) } }
 @keyframes vaiven { from { transform: translateX(-34px) } to { transform: translateX(34px) } }
 
 .colores { display: flex; flex-wrap: wrap; gap: 4px }
@@ -186,7 +187,7 @@ button { cursor: pointer }
   .solo-ancho { display: none }
   .portada .ancho { grid-template: 'texto' 'pieza' 'mandos' / 1fr; row-gap: 22px; padding-top: 32px }
   .p-texto p { font-size: 1.125rem; margin-top: 14px }
-  .p-pieza { padding-top: 8px }
+  .p-pieza { padding-top: 26px }
   .p-pieza .pieza { max-width: 300px }
   .p-mandos { padding-bottom: 40px; gap: 18px }
   .p-mandos .campo, .p-mandos .boton { width: 100% }

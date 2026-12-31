@@ -13,7 +13,7 @@ export function Pieza({ forma, color, texto = '', n = 30, imprimir = false }: { 
         </g>
       ))}
       {texto && <text x="100" y={100} textAnchor="middle" dominantBaseline="central" fontSize={letra} style={imprimir ? { animationDelay: `${n * 38}ms` } : undefined}>{texto}</text>}
-      {imprimir && <path className="boquilla" d="M88 -26h24v16l-9 9h-6l-9 -9z" style={{ animationDuration: `${n * 38}ms` }} />}
+      {imprimir && <g className="boquilla" style={{ animationDuration: `${n * 38}ms` }}><path d="M88 -26h24v16l-9 9h-6l-9 -9z" /></g>}
     </svg>
   )
 }
