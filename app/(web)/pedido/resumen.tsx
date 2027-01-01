@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import { useState } from 'react'
 import { Foto } from '@/componentes/Foto'
 import { poner, useCesta } from '@/lib/cesta'
 import { mensaje, whatsapp } from '@/lib/pedido'
@@ -7,6 +8,7 @@ import { euros, type Producto } from '@/lib/tipos'
 
 export function Resumen({ productos, whatsapp: tel, sitio }: { productos: Pick<Producto, 'slug' | 'nombre' | 'precio' | 'fotos' | 'agotado'>[]; whatsapp: string; sitio: string }) {
   const cesta = useCesta()
+  const [regalo, setRegalo] = useState(false)
   // El precio y el nombre salen siempre de la tienda, no de lo que se guardó: así no se queda un precio viejo.
   const filas = cesta.flatMap((l, i) => { const p = productos.find((x) => x.slug === l.slug); return p && !p.agotado ? [{ l: { ...l, nombre: p.nombre, precio: p.precio }, p, i }] : [] })
   if (!filas.length) return <><p>Todavía no has añadido nada. Junta aquí varias piezas y pídelas de una vez.</p><Link className="boton" href="/tienda">Ver la tienda</Link></>
@@ -23,7 +25,8 @@ export function Resumen({ productos, whatsapp: tel, sitio }: { productos: Pick<P
         </li>
       ))}</ul>
       <p className="total"><span>Total{abierto && ' (sin lo que está a consultar)'}</span><b>{euros(total)}</b></p>
-      <a className="boton" href={whatsapp({ whatsapp: tel }, `${mensaje(filas.map((f) => f.l), sitio)}\n\nTotal: ${euros(total)}${abierto ? ' más lo que está a consultar' : ''}`)} target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      <label className="si"><input type="checkbox" checked={regalo} onChange={(e) => setRegalo(e.target.checked)} /><span>Es para regalar</span></label>
+      <a className="boton" href={whatsapp({ whatsapp: tel }, `${mensaje(filas.map((f) => f.l), sitio, regalo)}\n\nTotal: ${euros(total)}${abierto ? ' más lo que está a consultar' : ''}`)} target="_blank" rel="noopener">Pedir por WhatsApp</a>
       <p className="nota">Se abre WhatsApp con todo escrito. La entrega y el pago los acordamos por ahí.</p>
       <button type="button" className="enlace" onClick={() => poner([])}>Vaciar el pedido</button>
     </>

@@ -23,7 +23,7 @@ export const leerTienda = cache(async (): Promise<Tienda> => {
   const [[a], categorias, productos] = await Promise.all([
     sql<{ datos: Ajustes }[]>`select datos from yel3d.ajustes`,
     sql<Categoria[]>`select id, slug, nombre, frase from yel3d.categorias order by orden, nombre`,
-    sql<Producto[]>`select id, slug, nombre, categoria_id, descripcion, precio, desde, fotos, colores, texto, medidas, material, enlace, boton, destacado, visible, agotado from yel3d.productos order by orden, nombre`,
+    sql<Producto[]>`select id, slug, nombre, categoria_id, descripcion, precio, desde, fotos, colores, texto, medidas, material, enlace, boton, destacado, etiqueta, para, visible, agotado from yel3d.productos order by orden, nombre`,
   ])
   return { ajustes: { ...AJUSTES, ...a.datos }, categorias: categorias.map((c) => ({ ...c })), productos: productos.map((p) => ({ ...p })) }
 })

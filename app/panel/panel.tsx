@@ -6,7 +6,7 @@ import { Marca } from '@/componentes/Marca'
 import { salir } from '@/lib/acciones-entrar'
 import { borrarCategoria, borrarProducto, cambiarMiClave, guardarAjustes, guardarCategoria, guardarProducto, ordenar, subirFoto } from '@/lib/acciones-panel'
 import { reducirFoto } from '@/lib/reducir-foto'
-import { precioDe, urlFoto, type Ajustes, type Categoria, type Producto, type Resultado, type Tienda } from '@/lib/tipos'
+import { ETIQUETAS, PARA, precioDe, urlFoto, type Ajustes, type Categoria, type Producto, type Resultado, type Tienda } from '@/lib/tipos'
 
 const PARTES = ['Productos', 'Categorías', 'Datos de la tienda', 'Contraseña'] as const
 type Hacer = (f: () => Promise<Resultado>) => Promise<string | null>
@@ -43,7 +43,7 @@ export function Panel({ inicial: t }: { inicial: Tienda }) {
 
 const nuevo = (t: Tienda): Producto => ({
   id: crypto.randomUUID(), slug: '', nombre: '', categoria_id: t.categorias[0]?.id ?? '', descripcion: '', precio: null, desde: false, fotos: [], colores: t.ajustes.colores.map((c) => c.n),
-  texto: false, medidas: '', material: '', enlace: '', boton: '', destacado: false, visible: true, agotado: false,
+  texto: false, medidas: '', material: '', enlace: '', boton: '', destacado: false, etiqueta: '', para: [], visible: true, agotado: false,
 })
 
 function Productos({ t, hacer }: { t: Tienda; hacer: Hacer }) {
@@ -126,7 +126,7 @@ function Editor({ p, t, hacer, cerrar }: { p: Producto; t: Tienda; hacer: Hacer;
       <h1>{es ? p.nombre : 'Producto nuevo'}</h1>
 
       <section><h2>Fotos</h2>
-        <p className="nota">La primera es la que sale en la tienda. Quedan mejor cuadradas, con luz de día y fondo liso.</p>
+        <p className="nota">La primera es la que sale en la tienda. Quedan mejor cuadradas, con luz de día y fondo liso. Haz una con la pieza en la mano: así se ve el tamaño.</p>
         {d.fotos.length > 0 && <ul className="e-fotos">{d.fotos.map((f, i) => <li key={f}><img src={urlFoto(f, true)} alt={`Foto ${i + 1}`} width={120} height={120} />
           <span>{i > 0 && <button type="button" onClick={() => pon({ fotos: mover(d.fotos, i, 0) })}>Poner la primera</button>}<button type="button" onClick={() => pon({ fotos: d.fotos.filter((x) => x !== f) })}>Quitar</button></span></li>)}</ul>}
         <input ref={archivo} id="fotos" className="oculto" type="file" accept="image/*" multiple disabled={!!subiendo || d.fotos.length >= 8} onChange={(e) => fotos(e.target.files)} />
@@ -160,6 +160,8 @@ function Editor({ p, t, hacer, cerrar }: { p: Producto; t: Tienda; hacer: Hacer;
       <section><h2>Dónde sale</h2>
         <Si n="Se ve en la web" v={d.visible} pon={(visible) => pon({ visible })} />
         <Si n="En la portada" ayuda="Salen los cinco primeros que tengan esto marcado." v={d.destacado} pon={(destacado) => pon({ destacado })} />
+        <Campo n="Cartelito sobre la foto"><select value={d.etiqueta} onChange={(e) => pon({ etiqueta: e.target.value })}>{ETIQUETAS.map((x) => <option key={x} value={x}>{x || 'Ninguno'}</option>)}</select></Campo>
+        <fieldset className="e-colores"><legend>¿Para quién es?</legend>{PARA.map((x) => <label key={x.id}><input type="checkbox" checked={d.para.includes(x.id)} onChange={(e) => pon({ para: e.target.checked ? [...d.para, x.id] : d.para.filter((y) => y !== x.id) })} />{x.nombre}</label>)}</fieldset>
         <Si n="Agotado" ayuda="Se sigue viendo, pero no se puede pedir." v={d.agotado} pon={(agotado) => pon({ agotado })} />
       </section>
 
@@ -200,7 +202,9 @@ function Datos({ a, hacer }: { a: Ajustes; hacer: Hacer }) {
   const [d, setD] = useState(a)
   const [yendo, setYendo] = useState(false)
   const [error, setError] = useState('')
-  const campo = (k: Exclude<keyof Ajustes, 'colores'>, n: string, ayuda?: string, mas: React.InputHTMLAttributes<HTMLInputElement> = {}) => <Campo n={n} ayuda={ayuda}><input value={d[k]} onChange={(e) => setD({ ...d, [k]: e.target.value })} {...mas} /></Campo>
+  const campo = (k: Exclude<keyof Ajustes, 'colores' | 'campana' | 'resenas'>, n: string, ayuda?: string, mas: React.InputHTMLAttributes<HTMLInputElement> = {}) => <Campo n={n} ayuda={ayuda}><input value={d[k]} onChange={(e) => setD({ ...d, [k]: e.target.value })} {...mas} /></Campo>
+  const camp = (k: keyof Ajustes['campana'], n: string, ayuda?: string, mas: React.InputHTMLAttributes<HTMLInputElement> = {}) => <Campo n={n} ayuda={ayuda}><input value={d.campana[k]} onChange={(e) => setD({ ...d, campana: { ...d.campana, [k]: e.target.value } })} {...mas} /></Campo>
+  const res = (i: number, x: Partial<Ajustes['resenas'][number]>) => setD({ ...d, resenas: d.resenas.map((y, k) => (k === i ? { ...y, ...x } : y)) })
   return (
     <form className="editor" onSubmit={async (e) => { e.preventDefault(); setYendo(true); setError((await hacer(() => guardarAjustes(d))) ?? ''); setYendo(false) }}>
       <h1>Datos de la tienda</h1>
@@ -213,10 +217,25 @@ function Datos({ a, hacer }: { a: Ajustes; hacer: Hacer }) {
       <section><h2>Textos de la web</h2>
         {campo('aviso', 'Aviso arriba del todo', 'Para vacaciones, ofertas o plazos de Navidad. Vacío, no sale.', { maxLength: 140 })}
         {campo('plazo', 'Plazo de entrega', undefined, { maxLength: 60 })}
+        {campo('envio', 'Precio del envío', 'Por ejemplo: 4,50 € a toda España. Ponlo: no saber lo que cuesta el envío es de lo que más ventas quita.', { maxLength: 140 })}
         <Campo n="Sobre ti"><textarea value={d.sobre} maxLength={900} onChange={(e) => setD({ ...d, sobre: e.target.value })} /></Campo>
         {campo('cifras', 'Tus cifras', 'Pon solo las que puedas demostrar.', { maxLength: 200 })}
         {campo('opiniones', 'Enlace a tus opiniones', 'Donde se vea la valoración: Google, Etsy, Wallapop…', { type: 'url', placeholder: 'https://' })}
       </section>
+      <section><h2>Campaña</h2><p className="nota">El bloque grande de la portada para San Valentín, el Día de la Madre, Navidad… Sin título, no sale.</p>
+        {camp('titulo', 'Título', undefined, { maxLength: 60 })}
+        <Campo n="Texto"><textarea value={d.campana.texto} maxLength={220} onChange={(e) => setD({ ...d, campana: { ...d.campana, texto: e.target.value } })} /></Campo>
+        <div className="dos">{camp('boton', 'Botón', undefined, { maxLength: 30 })}{camp('hasta', 'Quitar después del', undefined, { type: 'date' })}</div>
+        {camp('enlace', 'A dónde lleva', 'Copia la dirección de la página de tu tienda.')}
+      </section>
+      <section><h2>Opiniones de clientes</h2><p className="nota">Solo mensajes de verdad, de gente que te ha comprado y te ha dicho que sí a publicarlos. Inventarlas está multado.</p>
+        {d.resenas.map((x, i) => <fieldset key={i} className="e-resena"><legend>Opinión {i + 1}</legend>
+          <Campo n="Lo que dijo"><textarea value={x.texto} maxLength={400} onChange={(e) => res(i, { texto: e.target.value })} /></Campo>
+          <div className="dos"><Campo n="Nombre"><input value={x.nombre} maxLength={40} onChange={(e) => res(i, { nombre: e.target.value })} /></Campo><Campo n="Qué compró"><input value={x.pieza} maxLength={80} onChange={(e) => res(i, { pieza: e.target.value })} /></Campo></div>
+          <button type="button" className="enlace" onClick={() => setD({ ...d, resenas: d.resenas.filter((_, k) => k !== i) })}>Quitar</button></fieldset>)}
+        <button type="button" className="boton claro" onClick={() => setD({ ...d, resenas: [...d.resenas, { nombre: '', texto: '', pieza: '' }] })}>Añadir una opinión</button>
+      </section>
+      <section><h2>Emojis que pasan por la web</h2>{campo('emojis', 'Emojis', 'Hasta 16, sin separar. Cámbialos en Navidad o Halloween. Vacío, no pasa ninguno.', { maxLength: 60 })}</section>
       <section><h2>Colores que tienes</h2>
         <ul className="e-tintas">{d.colores.map((c, i) => <li key={i}>
           <input type="color" value={c.c} aria-label={`Tono de ${c.n || 'color nuevo'}`} onChange={(e) => setD({ ...d, colores: d.colores.map((x, k) => (k === i ? { ...x, c: e.target.value } : x)) })} />

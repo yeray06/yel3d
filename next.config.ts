@@ -20,7 +20,7 @@ const config: NextConfig = {
   experimental: { serverActions: { bodySizeLimit: '3mb' } },
   // Las direcciones de la web anterior.
   async redirects() {
-    return [['/index.html', '/'], ['/tienda.html', '/tienda'], ['/aviso-legal.html', '/aviso-legal'], ['/privacidad.html', '/privacidad'], ['/cookies.html', '/privacidad']]
+    return [['/index.html', '/'], ['/tienda.html', '/tienda'], ['/aviso-legal.html', '/aviso-legal'], ['/privacidad.html', '/privacidad'], ['/cookies.html', '/privacidad'], ['/admin', '/panel']]
       .map(([source, destination]) => ({ source, destination, permanent: true }))
   },
   async headers() {

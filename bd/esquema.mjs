@@ -64,6 +64,10 @@ create table if not exists yel3d.productos (
   cambiado timestamptz not null default now()
 );
 
+-- 1 ene 2027: cartelito de la foto y «¿para quién es?»
+alter table yel3d.productos add column if not exists etiqueta text not null default '';
+alter table yel3d.productos add column if not exists para text[] not null default '{}';
+
 alter table yel3d.ajustes enable row level security;
 alter table yel3d.usuarios enable row level security;
 alter table yel3d.sesiones enable row level security;
@@ -81,8 +85,13 @@ export async function ponerAlDia(sql) {
   await sql.begin(async (tx) => {
     await tx`select pg_advisory_xact_lock(7202614)`
     if ((await mirar(tx))[0]?.v === VERSION) return
+    const [vieja] = await tx`select not exists (select 1 from information_schema.columns where table_schema = 'yel3d' and table_name = 'productos' and column_name = 'para') as falta`
     await tx.unsafe(ESQUEMA + `;comment on schema yel3d is '${VERSION}'`).simple()
-    if ((await tx`select 1 from yel3d.ajustes`).length) return
+    if ((await tx`select 1 from yel3d.ajustes`).length) {
+      // La tienda ya existía: rellena «para quién es» en las piezas de partida, una sola vez.
+      if (vieja.falta) for (const p of PRODUCTOS) await tx`update yel3d.productos set para = ${p.para} where id = ${p.id}`
+      return
+    }
     await tx`insert into yel3d.ajustes (datos) values (${tx.json(AJUSTES)})`
     await tx`insert into yel3d.categorias ${tx(CATEGORIAS.map((c, orden) => ({ ...c, orden })))}`
     await tx`insert into yel3d.productos ${tx(PRODUCTOS.map((p, orden) => ({ ...p, orden })))}`

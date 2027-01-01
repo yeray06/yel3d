@@ -2,15 +2,17 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { euros, type Color } from '@/lib/tipos'
+import { Emojis } from './Emojis'
 import { Pieza } from './Pieza'
 
 /** La portada: el cliente elige color y nombre, y la cajita se vuelve a imprimir. */
-export function Hacedor({ colores, slug, precio, children }: { colores: Color[]; slug: string | null; precio: number | null; children: React.ReactNode }) {
+export function Hacedor({ colores, slug, precio, emojis, children }: { emojis: string[]; colores: Color[]; slug: string | null; precio: number | null; children: React.ReactNode }) {
   const [c, setC] = useState(colores[1] ?? colores[0])
   const [texto, setTexto] = useState('Lola')
   const q = new URLSearchParams({ color: c.n, ...(texto.trim() && { texto: texto.trim() }) })
   return (
     <section className="portada" style={{ '--fondo': c.c } as React.CSSProperties}>
+      <Emojis lista={emojis} n={16} />
       <div className="ancho">
         <div className="p-texto">{children}</div>
         <div className="p-pieza">

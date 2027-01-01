@@ -27,7 +27,7 @@ export default async function Ficha(props: P) {
   if (!p) notFound()
   const u = sitio(), cat = categorias.find((c) => c.id === p.categoria_id)!
   const otros = [...productos.filter((x) => x.id !== p.id && x.categoria_id === p.categoria_id), ...productos.filter((x) => x.categoria_id !== p.categoria_id && x.destacado)].slice(0, 4)
-  const datos = [['Medidas', p.medidas], ['Material', p.material], ['Plazo', a.plazo]].filter(([, v]) => v)
+  const datos = [['Medidas', p.medidas], ['Material', p.material], ['Plazo', a.plazo], ['Envío', a.envio || 'Te decimos el precio antes de confirmar']].filter(([, v]) => v)
   return (
     <>
       {p.precio !== null && <Datos d={{
@@ -43,8 +43,8 @@ export default async function Ficha(props: P) {
           <p className="f-precio">{precioDe(p)}</p>
           {p.descripcion.split(/\n+/).filter(Boolean).map((t) => <p key={t}>{t}</p>)}
           <Pedir key={p.id} sitio={u} a={{ whatsapp: a.whatsapp, enlace: a.enlace }} colores={a.colores.filter((c) => p.colores.includes(c.n))}
-            p={{ slug: p.slug, nombre: p.nombre, precio: p.precio, texto: p.texto, enlace: p.enlace, boton: p.boton, agotado: p.agotado }} />
-          <dl>{datos.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            p={{ slug: p.slug, nombre: p.nombre, precio: p.precio, desde: p.desde, texto: p.texto, enlace: p.enlace, boton: p.boton, agotado: p.agotado }} />
+          <dl>{datos.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}<div><dt>Devoluciones</dt><dd>Si llega mal, la repetimos o te devolvemos el dinero. <Link href="/devoluciones">Ver condiciones</Link></dd></div></dl>
         </div>
       </article>
       {otros.length > 0 && <section className="ancho bloque" aria-labelledby="h-otros"><h2 id="h-otros">También te puede gustar</h2><div className="rejilla">{otros.map((x) => <Tarjeta key={x.id} p={x} />)}</div></section>}

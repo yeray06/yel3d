@@ -10,6 +10,10 @@ export const CATEGORIAS = [
   ['fidget', 'Fidget', 'Para las manos que no paran quietas.'],
 ].map(([slug, nombre, frase], i) => ({ id: id(100 + i), slug, nombre, frase }))
 
+const PARA_QUIEN = [
+  ['coleccionistas', 'familia'], [], ['gamers'], ['gamers', 'oficina'], ['coleccionistas', 'gamers'], ['coleccionistas'],
+  ['pareja', 'familia'], ['pareja', 'familia', 'casa-nueva'], ['casa-nueva', 'oficina'], ['casa-nueva', 'oficina'], ['oficina'], ['oficina'],
+]
 const TODOS = ['Rosa', 'Lila', 'Menta', 'Amarillo', 'Azul', 'Blanco']
 export const PRODUCTOS = [
   ['Figura articulada astronauta', 0, 1899, 'astronauta', 'Mueve los brazos y las piernas y se queda en la postura que le pongas. Queda igual de bien en una estantería que al lado del ordenador.', { destacado: true }],
@@ -27,7 +31,7 @@ export const PRODUCTOS = [
 ].map(([nombre, cat, precio, foto, descripcion, mas], i) => ({
   id: id(200 + i), nombre, categoria_id: id(100 + cat), precio, descripcion, desde: false, destacado: false, texto: false,
   slug: nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-  fotos: foto ? [`/fotos/${foto}.webp`] : [], colores: TODOS, medidas: '', material: '', enlace: '', boton: '', visible: true, agotado: false, ...mas,
+  fotos: foto ? [`/fotos/${foto}.webp`] : [], colores: TODOS, medidas: '', material: '', enlace: '', boton: '', visible: true, agotado: false, etiqueta: '', para: PARA_QUIEN[i], ...mas,
 }))
 
 export const AJUSTES = {
@@ -37,5 +41,7 @@ export const AJUSTES = {
   sobre: 'Soy Eva. YEL3D empezó por la ilusión de convertir ideas en cosas que se pueden tocar y regalar. Diseño, imprimo y reviso cada pieza a mano, y elegimos juntos el color y el acabado.',
   cifras: 'Más de 500 piezas entregadas, más de 50 modelos propios y un 4,9 de valoración media.',
   opiniones: '', titular: '', nif: '', domicilio: '',
+  emojis: '⭐💜💛💗🌸✨🎁🧸🎮🪴🚀', envio: '', resenas: [],
+  campana: { titulo: 'San Valentín se acerca', texto: 'Una cajita corazón con su nombre, en su color favorito. Pídela con tiempo: cada una se imprime cuando la encargas.', boton: 'Ver la cajita', enlace: '/producto/cajita-corazon-personalizada', hasta: '2027-02-14' },
   colores: [['Rosa', '#ffb3c6'], ['Lila', '#c8b4ff'], ['Menta', '#98e8d8'], ['Amarillo', '#ffd97d'], ['Azul', '#a8d8f0'], ['Blanco', '#f7f4ef']].map(([n, c]) => ({ n, c })),
 }
